@@ -187,6 +187,8 @@ body.dragging-st{user-select:none;-webkit-user-select:none}
 .ns{padding:10px 12px;margin-bottom:10px}
 .pic{width:76px;height:50px}.v{padding:10px}#list{gap:10px}
 .stbar{flex-wrap:wrap}
+.acc{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding:2px 0 4px;scrollbar-width:thin}.acc[hidden]{display:none}.acc .chip{flex:none;white-space:nowrap;max-width:60vw;overflow:hidden;text-overflow:ellipsis}
+.accr{display:flex;align-items:center;gap:6px;margin:8px 0}.accr input{flex:1;min-width:0;padding:9px 10px;border:1px solid var(--b);border-radius:10px;background:var(--c);font-size:.95rem}.accr .cur{font-size:.75rem;color:var(--m);white-space:nowrap}
 .btn.ico{width:40px;height:40px;padding:0;display:inline-grid;place-items:center;border-radius:50%}.btn.ico{color:#2b1d00}.btn.ico:disabled{opacity:.35}.hacts .btn.ico{flex:none;width:42px;height:auto;min-height:40px}
 .vbar{position:sticky;top:0;z-index:6;background:var(--bga);backdrop-filter:blur(12px);padding:8px 0;border-bottom:1px solid var(--b);flex-wrap:wrap;gap:8px}
 body.arrc .ctl,body.arrc #fb{display:none}
@@ -205,6 +207,7 @@ body.dragging-ar{cursor:grabbing}
 <input type="file" id="file" accept=".json,.txt,application/json,text/plain" hidden>
 <div class="ns" id="ns" hidden><div><b>New start:</b> this version begins with 0 parts. This browser still has numbers saved from before (<span id="nsx"></span>).</div><div class="nsb"><button class="btn pri" id="ns0">Start from 0</button><button class="btn" id="ns1">Keep my saved numbers</button></div></div>
 <div class="ns" id="bn" hidden><div><b>💾 Time to back up your parts.</b> <span id="bnt"></span></div><div class="nsb"><button class="btn pri" id="bn1">Back up now</button><button class="btn" id="bn2">Later</button></div></div>
+<div class="acc" id="acc" hidden></div>
 <div class="stbar" id="stbar" hidden><span>Arranging cards: drag ⠿ or use ◀ ▶</span><div class="btns"><button class="chip" id="arrr">↺ Reset order</button><button class="chip on" id="ard">✓ Done</button></div></div>
 <section class="stats"><div class="st ce" id="cE"></div><div class="st ca" id="cA"></div><div class="st" id="cG"></div><div class="st" id="cR"></div><div class="st cf" id="cF"></div></section>
 <div class="ctl"><input id="q" type="search" placeholder="Search vehicle…" aria-label="Search vehicle"><select id="so" aria-label="Sort"><option value="order">Sort: garage order</option><option value="name">Sort: name A–Z</option><option value="parts">Sort: most parts</option><option value="near">Sort: closest to upgrade</option><option value="level">Sort: highest levels</option><option value="leg">Sort: most legendary spares</option></select><div class="chips" id="ch"></div><button class="btn" id="add">＋ Add<span class="xl"> vehicle</span></button><button class="btn" id="vArr" aria-pressed="false">✥ Arrange<span class="xl"> cars</span></button></div>
@@ -215,10 +218,13 @@ body.dragging-ar{cursor:grabbing}
 <div id="toast" role="status" aria-live="polite"></div>
 </main>
 <dialog id="stg" aria-labelledby="stt"><div class="dh"><h3 id="stt">⚙ Settings</h3><button class="ib" id="stx" aria-label="Close">✕</button></div>
-<h4>Display</h4><div class="mg"><button class="btn" id="th"></button><button class="btn" id="cv" aria-pressed="false">▦ Compact view</button><button class="btn" id="arr" aria-pressed="false">✥ Arrange cards</button><button class="btn" id="arrv">✥ Arrange cars</button><button class="btn" id="pso"></button></div>
+<h4>Display</h4><div class="mg"><button class="btn" id="th"></button><button class="btn" id="cv" aria-pressed="false">▦ Compact view</button><button class="btn" id="arr" aria-pressed="false">✥ Arrange cards</button><button class="btn" id="arrv">✥ Arrange cars</button><button class="btn" id="pso"></button><button class="btn" id="accb">👥 Accounts</button></div>
 <h4>Data</h4><div class="mg"><button class="btn" id="bk">💾 Backup &amp; sync</button><button class="btn" id="csv">Export CSV</button><button class="btn" id="cp">Copy summary</button><button class="btn" id="pr">🖨 Print</button><button class="btn" id="inst" hidden>📲 Install app</button></div>
 <h4>Parts needed per level</h4><div class="cost"><label>Upgrade L1 → L2 needs<input type="number" min="0" id="c2"></label><label>Upgrade L2 → L3 (max) needs<input type="number" min="0" id="c3"></label></div><small class="m">Parts are the ones you hold toward the next level, exactly like the bar in the game. The bar stops at the amount needed, and it restarts at 0 after each upgrade. Totals count used parts too.</small>
 <h4>Danger zone</h4><div class="mg"><button class="btn dng" id="rst">Reset all vehicles</button></div></dialog>
+<dialog id="accd" aria-labelledby="acct"><div class="dh"><h3 id="acct">👥 Accounts</h3><button class="ib" id="accx" aria-label="Close">✕</button></div>
+<p class="m">Optional. If you play on more than one game account, add them here. Each account keeps its own cars, parts and spares, and a tab bar appears at the top to switch between them. With one account nothing changes.</p>
+<div id="accl"></div><div class="dqb"><button class="btn pri" id="acca">＋ Add account</button><button class="btn" id="accy">Done</button></div></dialog>
 <dialog id="fuse" aria-labelledby="fzt"><div class="dh"><h3 id="fzt">⚗️ Fuse-O-Matic</h3><button class="ib" id="fzx" aria-label="Close">✕</button></div><div id="fzb"></div></dialog>
 <dialog id="dq" aria-labelledby="dqt"><form method="dialog"><h3 id="dqt"></h3><p id="dqm" class="m"></p><input id="dqi" autocomplete="off"><textarea id="dqa" rows="6"></textarea><div class="dqb"><button class="btn" value="cancel">Cancel</button><button class="btn pri" value="ok" id="dqo">OK</button></div></form></dialog>
 <dialog id="bkd" aria-labelledby="bkt"><div class="dh"><h3 id="bkt">💾 Backup &amp; sync</h3><button class="ib" id="bkx" aria-label="Close">✕</button></div><p id="bks" class="m"></p>
@@ -246,11 +252,17 @@ return[n,e,m,ep,ap,st,num(v[6])]});return r.length?r:null};
 const conv=rows=>rows.map(v=>{v=v.slice();v[3]=Math.max(0,v[3]-(v[1]>=2?3:0)-(v[1]>=3?10:0));v[4]=Math.max(0,v[4]-(v[2]>=2?3:0)-(v[2]>=3?10:0));return v});
 const fresh=()=>conv(clean(D0));
 const rd=k=>{try{return localStorage[k]}catch(e){}};
-let V=null;try{const s5=rd("hcr2Tracker5");if(s5)V=clean(JSON.parse(s5));else{const o=rd("hcr2Tracker4")||rd("hcr2Tracker3");if(o){const x=clean(JSON.parse(o));V=x&&conv(x)}}}catch(e){}V=V||fresh();
+/* optional extra accounts: the first account keeps the old storage key, so nothing changes for a single account */
+const vk=id=>id=="a1"?"hcr2Tracker5":"hcr2Tracker5_"+id;
+let ACC=[{id:"a1",name:"Main"}],AC="a1";
+try{const l=JSON.parse(rd("hcr2Accounts")||"null");if(Array.isArray(l)){const ok=l.filter(a=>a&&typeof a.id=="string"&&/^[a-z0-9]{1,16}$/i.test(a.id)).map(a=>({id:a.id,name:String(a.name??"").slice(0,40)}));if(ok.length)ACC=ok}const c=rd("hcr2Acc");AC=ACC.some(a=>a.id==c)?c:ACC[0].id}catch(e){}
+const saveAcc=()=>{try{localStorage.hcr2Accounts=JSON.stringify(ACC);localStorage.hcr2Acc=AC}catch(e){}};
+const accName=a=>(a.name||"").trim()||"Account "+(ACC.indexOf(a)+1);
+let V=null;try{const s5=rd(vk(AC));if(s5)V=clean(JSON.parse(s5));else if(AC=="a1"){const o=rd("hcr2Tracker4")||rd("hcr2Tracker3");if(o){const x=clean(JSON.parse(o));V=x&&conv(x)}}}catch(e){}V=V||fresh();
 const cost=a=>Array.isArray(a)&&a.length==3?a.map(x=>x===null||x===""||isNaN(x)?null:num(x)):null;
 const OLDC=["[2,10,null]","[2,3,10]","[1,3,13]"];
 let C=[1,3,10];try{C=cost(JSON.parse(rd("hcr2Cost")))||C}catch(e){}if(OLDC.includes(JSON.stringify(C)))C=[1,3,10];C[0]=1;
-const save=()=>{try{localStorage.hcr2Tracker5=JSON.stringify(V);localStorage.hcr2Cost=JSON.stringify(C)}catch(e){}};
+const save=()=>{try{localStorage[vk(AC)]=JSON.stringify(V);localStorage.hcr2Cost=JSON.stringify(C)}catch(e){}};
 const fix=rows=>{rows.forEach(v=>[1,2].forEach(k=>{const j=k+2;if(v[k]==0&&v[j]>0)v[k]=1;const l=v[k],c=C[l];if(l>=3)v[j]=0;else if(c!=null)v[j]=Math.min(v[j],c)}));rows.forEach(v=>{v[6]=Math.max(0,Math.floor(+v[6])||0)});return rows};
 const tot=(l,p)=>p+(l>=2?(C[1]||0):0)+(l>=3?(C[2]||0):0);
 fix(V);
@@ -318,7 +330,7 @@ $("#cR").className="st"+(r?" go":"");$("#cR").hidden=!r&&!arr;$("#cR").innerHTML
 const fc=fzCalc();$("#cF").innerHTML='<div class="sh">⚗️<div class="tt"><b>Fuse-O-Matic</b><small>10 spare legendary parts = 1 random mythic</small></div></div><b class="big">'+fc.n+'</b><small>mythic part'+(fc.n==1?"":"s")+' ready to fuse</small><div class="gb" role="progressbar" aria-label="Spare legendary parts toward the next mythic" aria-valuemin="0" aria-valuemax="10" aria-valuenow="'+fc.r+'"><i style="width:'+fc.r*10+'%"></i><b>'+fc.r+'/10</b></div>'+(fc.n?'<small class="ft">⏱ about '+fmtDur(fzHours(fc.n,FT.f,FT.s))+' to fuse them all</small>':"")+'<small>'+fc.t+' spare legendary parts in total'+(fc.t?" · "+fc.g+" guaranteed (100%) + "+fc.m+" mixed":"")+'</small><button class="btn pri" data-fz="1">Open Fuse-O-Matic</button>';
 $("#und").disabled=!H.length;
 document.querySelectorAll("#ch .chip").forEach(b=>{const on=b.dataset.f==flt;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
-const VL=view();$("#fb").hidden=flt=="all";$("#fb").className="fb"+(/^e\d$/.test(flt)?" fe":/^a\d$/.test(flt)?" fa":"");$("#fbt").innerHTML="Showing <b>"+FLN[flt]+"</b> · "+VL.length+" of "+V.length+" cars"+(qs?" matching “"+esc(qs)+"”":"");$("#list").innerHTML=arC?arList():VL.map(([v,i])=>'<article class="v'+(v[5]?" star":"")+'"><div class="vh"><div class="pic">'+car(v[0])+'</div><div class="vn"><input class="nm" data-i="'+i+'" value="'+esc(v[0])+'" aria-label="Vehicle name"><button class="ib'+(v[5]?" on":"")+'" data-i="'+i+'" data-star="1" aria-pressed="'+!!v[5]+'" aria-label="Priority">'+(v[5]?"★":"☆")+'</button><button class="ib" data-del="'+i+'" aria-label="Remove '+esc(v[0])+'">✕</button></div></div>'+tiles(v,i)+lgRow(v,i)+'</article>').join("")||'<p class="none-m">No vehicles match.</p>';if(arC)$("#fb").hidden=true;poLabel();decorate()}
+const VL=view();$("#fb").hidden=flt=="all";$("#fb").className="fb"+(/^e\d$/.test(flt)?" fe":/^a\d$/.test(flt)?" fa":"");$("#fbt").innerHTML="Showing <b>"+FLN[flt]+"</b> · "+VL.length+" of "+V.length+" cars"+(qs?" matching “"+esc(qs)+"”":"");$("#list").innerHTML=arC?arList():VL.map(([v,i])=>'<article class="v'+(v[5]?" star":"")+'"><div class="vh"><div class="pic">'+car(v[0])+'</div><div class="vn"><input class="nm" data-i="'+i+'" value="'+esc(v[0])+'" aria-label="Vehicle name"><button class="ib'+(v[5]?" on":"")+'" data-i="'+i+'" data-star="1" aria-pressed="'+!!v[5]+'" aria-label="Priority">'+(v[5]?"★":"☆")+'</button><button class="ib" data-del="'+i+'" aria-label="Remove '+esc(v[0])+'">✕</button></div></div>'+tiles(v,i)+lgRow(v,i)+'</article>').join("")||'<p class="none-m">No vehicles match.</p>';if(arC)$("#fb").hidden=true;poLabel();renderAcc();decorate()}
 const commit=()=>{fix(V);save();if(!rd("hcr2Since")&&V.some(v=>v[1]||v[2]||v[3]||v[4]||v[6])){try{localStorage.hcr2Since=Date.now()}catch(e){}}render();if($("#chest").open)renderChest();chkBackup()};
 const note=m=>{if($("#chest").open)$("#cm").textContent=m;else toast(m)};
 async function act(b){const d=b.dataset;let sel=null;
@@ -340,11 +352,11 @@ $("#q").oninput=e=>{qs=e.target.value.trim().toLowerCase();render()};
 $("#so").onchange=e=>{so=e.target.value;render()};
 $("#und").onclick=()=>{if(H.length){const h=H.pop();V=JSON.parse(h.v);if(h.c){C=h.c;[2,3].forEach(n=>$("#c"+n).value=C[n-1]??"")}commit()}};
 $("#add").onclick=async()=>{const n=((await askBox("Add a vehicle",{input:"text",ok:"Add",msg:"Name of the vehicle"}))||"").trim();if(n){snap();V.push([n,0,0,0,0,0,0]);flt="all";qs="";$("#q").value="";commit();const el=$('.nm[data-i="'+(V.length-1)+'"]');if(el)el.scrollIntoView({block:"center"})}};
-$("#rst").onclick=async()=>{if(await askBox("Reset every vehicle?",{msg:"Every level, part and legendary spare goes back to 0. You can undo this.",ok:"Reset",danger:true})){snap();V=fresh();commit()}};
+$("#rst").onclick=async()=>{if(await askBox("Reset every vehicle"+(ACC.length>1?" on "+accName(ACC.find(a=>a.id==AC)):"")+"?",{msg:"Every level, part and legendary spare goes back to 0. You can undo this.",ok:"Reset",danger:true})){snap();V=fresh();commit()}};
 const today=()=>new Date().toISOString().slice(0,10);
 const dl=(txt,type,name)=>{const a=document.createElement("a"),u=URL.createObjectURL(new Blob([txt],{type}));a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)};
 $("#csv").onclick=()=>{const q=s=>'"'+String(s).replace(/"/g,'""')+'"';dl("\ufeff"+["Vehicle,Echo level,Echo parts held,Echo total collected,Amp level,Amp parts held,Amp total collected,Priority,Legendary spares"].concat(V.map(v=>[q(v[0]),v[1],v[3],tot(v[1],v[3]),v[2],v[4],tot(v[2],v[4]),v[5]?"yes":"no",lg(v)].join(","))).join("\r\n"),"text/csv","hcr2-mythic-"+today()+".csv")};
-$("#cp").onclick=async()=>{const x=(k,l)=>V.filter(v=>v[k]==l).length,s=k=>V.filter(v=>v[k]>0).length+" cars (L1 "+x(k,1)+" · L2 "+x(k,2)+" · L3 "+x(k,3)+"), "+left(k)+" parts to max",t="HCR2 mythic parts - Echo: "+s(1)+" | Amp: "+s(2)+(fzCalc().t?" | Fuse-O-Matic: "+fzCalc().t+" spare legendary = "+fzCalc().n+" mythic parts":"");
+$("#cp").onclick=async()=>{const x=(k,l)=>V.filter(v=>v[k]==l).length,s=k=>V.filter(v=>v[k]>0).length+" cars (L1 "+x(k,1)+" · L2 "+x(k,2)+" · L3 "+x(k,3)+"), "+left(k)+" parts to max",t="HCR2 mythic parts"+(ACC.length>1?" ("+accName(ACC.find(a=>a.id==AC))+")":"")+" - Echo: "+s(1)+" | Amp: "+s(2)+(fzCalc().t?" | Fuse-O-Matic: "+fzCalc().t+" spare legendary = "+fzCalc().n+" mythic parts":"");
 try{await navigator.clipboard.writeText(t);toast("Summary copied.")}catch(e){askBox("Copy this summary",{input:"area",value:t,ok:"Done"})}};
 const pg=(l,p)=>{const s=st(l,p);return s.t=="max"?"MAX":p+"/"+s.c};
 function buildReport(){const L=view(),c=(k,l)=>V.filter(v=>v[k]>=l).length,x=(k,l)=>V.filter(v=>v[k]==l).length,nd=((C[1]||0)+(C[2]||0))*V.length,gk=k=>V.reduce((s,v)=>s+tot(v[k],v[k+2]),0),s=k=>c(k,1)+" cars (L1 "+x(k,1)+" · L2 "+x(k,2)+" · L3 "+x(k,3)+") · "+gk(k)+"/"+nd+" parts collected, "+left(k)+" to max",f=FLN[flt];
@@ -353,7 +365,7 @@ const hl=V.some(v=>lg(v)>0),cell=(l,p)=>l?"L"+l+" · "+pg(l,p):"–";
 const rows=L.map(([v],i)=>'<tr><td>'+(i+1)+'</td><td class="pi">'+(pic(v[0])?'<img src="'+pic(v[0])+'" alt="">':"")+'</td><td class="nm2">'+(v[5]?"★ ":"")+esc(v[0])+'</td><td>'+cell(v[1],v[3])+'</td><td>'+cell(v[2],v[4])+'</td>'+(hl?'<td>'+(lg(v)||"–")+'</td>':"")+'</tr>');
 let t="";for(let i=0;i<cols;i++)t+='<table><thead><tr><th>#</th><th>Picture</th><th>Vehicle</th><th>Echo</th><th>Amp</th>'+(hl?'<th>Leg.</th>':"")+'</tr></thead><tbody>'+rows.slice(i*per,(i+1)*per).join("")+'</tbody></table>';
 $("#rep").style.cssText="--n:"+cols+";--ph:"+ph+"px;--pw:"+pw+"mm";
-$("#rep").innerHTML='<h2>🏎️ HCR2 Mythic Parts · '+today()+'</h2><div class="rs"><b>Echo:</b> '+s(1)+'<br><b>Amp:</b> '+s(2)+(fq.t?'<br><b>Fuse-O-Matic:</b> '+fq.t+' spare legendary parts → '+fq.n+' mythic part'+(fq.n==1?"":"s")+' ('+fq.g+' guaranteed at 100% + '+fq.m+' from mixed fuses, '+fq.r+' left over'+(fq.n?', about '+fmtDur(fzHours(fq.n,FT.f,FT.s))+' to fuse them all with daily skips':'')+')':"")+'<br><b>Vehicles:</b> '+V.length+' · <b>Upgrades ready:</b> '+readyN()+'</div>'+(flt!="all"||qs?'<p>Showing: '+esc(f)+(qs?' · search “'+esc(qs)+'”':'')+' ('+n+' of '+V.length+' vehicles)</p>':'')+'<p class="lg">Echo and Amp columns show: level · parts held toward the next level (MAX = fully upgraded, – = part not unlocked yet)</p><div class="cols">'+t+'</div><p class="tl">Total (shown): Echo '+L.filter(([v])=>v[1]).length+' cars · Amp '+L.filter(([v])=>v[2]).length+' cars · '+n+' vehicles</p>'}
+$("#rep").innerHTML='<h2>🏎️ HCR2 Mythic Parts'+(ACC.length>1?' · '+esc(accName(ACC.find(a=>a.id==AC))):'')+' · '+today()+'</h2><div class="rs"><b>Echo:</b> '+s(1)+'<br><b>Amp:</b> '+s(2)+(fq.t?'<br><b>Fuse-O-Matic:</b> '+fq.t+' spare legendary parts → '+fq.n+' mythic part'+(fq.n==1?"":"s")+' ('+fq.g+' guaranteed at 100% + '+fq.m+' from mixed fuses, '+fq.r+' left over'+(fq.n?', about '+fmtDur(fzHours(fq.n,FT.f,FT.s))+' to fuse them all with daily skips':'')+')':"")+'<br><b>Vehicles:</b> '+V.length+' · <b>Upgrades ready:</b> '+readyN()+'</div>'+(flt!="all"||qs?'<p>Showing: '+esc(f)+(qs?' · search “'+esc(qs)+'”':'')+' ('+n+' of '+V.length+' vehicles)</p>':'')+'<p class="lg">Echo and Amp columns show: level · parts held toward the next level (MAX = fully upgraded, – = part not unlocked yet)</p><div class="cols">'+t+'</div><p class="tl">Total (shown): Echo '+L.filter(([v])=>v[1]).length+' cars · Amp '+L.filter(([v])=>v[2]).length+' cars · '+n+' vehicles</p>'}
 addEventListener("beforeprint",buildReport);
 $("#pr").onclick=async()=>{buildReport();await Promise.all([...document.querySelectorAll("#rep img")].map(i=>i.decode().catch(()=>{})));print()};
 if(V.some(v=>v[1]||v[2]||v[3]||v[4]||v[6])&&!rd("hcr2Blank")){$("#nsx").textContent=V.reduce((s,v)=>s+tot(v[1],v[3])+tot(v[2],v[4]),0)+" parts collected";$("#ns").hidden=false}
@@ -388,7 +400,8 @@ chest.addEventListener("click",async e=>{const b=e.target.closest("button[data-a
 $("#chu").onclick=()=>{if(!H.length){$("#cm").textContent="Nothing to undo.";return}$("#und").click();$("#cm").textContent="Undid the last change."};
 $("#chf").onclick=$("#chd").onclick=()=>chest.close();
 /* ---------- backup & sync ---------- */
-const backupJSON=()=>JSON.stringify({app:"hcr2-mythic",ver:5,v:V,cost:C,fuseTime:FT});
+const accRows=a=>{if(a.id==AC)return V;try{return clean(JSON.parse(rd(vk(a.id))))||fresh()}catch(e){return fresh()}};
+const backupJSON=()=>JSON.stringify(Object.assign({app:"hcr2-mythic",ver:5,v:V,cost:C,fuseTime:FT},ACC.length>1?{accounts:ACC.map(a=>({id:a.id,name:a.name,v:accRows(a)})),cur:AC}:{}));
 const stamp=()=>{try{localStorage.hcr2Backup=Date.now()}catch(e){}};
 const bkDays=()=>{const v=rd("hcr2BkDays");return v==null?7:+v};
 const age=()=>{const b=+rd("hcr2Backup")||0;return b?Math.floor((Date.now()-b)/864e5):null};
@@ -398,7 +411,7 @@ const overdue=()=>{const n=bkDays(),ref=+rd("hcr2Backup")||+rd("hcr2Since")||0;r
 function chkBackup(){const show=hasData()&&overdue()&&$("#ns").hidden&&Date.now()>(+rd("hcr2Snooze")||0);$("#bn").hidden=!show;if(show){const a=age();$("#bnt").textContent=a===null?"You haven't saved a backup yet.":"Your last backup was "+ageTxt(a)+"."}}
 function bkStatus(){const o=overdue();$("#bks").textContent="Last backup: "+ageTxt(age())+(o?" · it's time to back up":"");$("#bks").className="m"+(o?" warn":"")}
 const doBackup=()=>{dl(backupJSON(),"application/json","hcr2-mythic-backup-"+today()+".json");stamp();render();chkBackup();bkStatus()};
-const applyBackup=j=>{const d=clean(Array.isArray(j)?j:j&&j.v);if(!d)return false;snap();V=j&&j.ver==5?d:conv(d);const c=cost(j&&j.cost);if(c&&!OLDC.includes(JSON.stringify(c))){C=c;C[0]=1;[2,3].forEach(n=>$("#c"+n).value=C[n-1]??"")}if(j&&j.fuseTime&&isFinite(j.fuseTime.f)&&isFinite(j.fuseTime.s)){FT={f:Math.min(720,Math.max(1,+j.fuseTime.f)),s:Math.min(240,Math.max(0,+j.fuseTime.s))};saveFT()}if(!$("#ns").hidden)seen();commit();return true};
+const applyBackup=j=>{const d=clean(Array.isArray(j)?j:j&&j.v);if(!d)return false;snap();V=j&&j.ver==5?d:conv(d);if(j&&Array.isArray(j.accounts)&&j.accounts.length)restoreAccs(j);const c=cost(j&&j.cost);if(c&&!OLDC.includes(JSON.stringify(c))){C=c;C[0]=1;[2,3].forEach(n=>$("#c"+n).value=C[n-1]??"")}if(j&&j.fuseTime&&isFinite(j.fuseTime.f)&&isFinite(j.fuseTime.s)){FT={f:Math.min(720,Math.max(1,+j.fuseTime.f)),s:Math.min(240,Math.max(0,+j.fuseTime.s))};saveFT()}if(!$("#ns").hidden)seen();commit();return true};
 $("#bk").onclick=()=>{bkStatus();$("#bkd7").value=String(bkDays());$("#bkm").textContent="";$("#shr").hidden=!navigator.share;$("#bkd").showModal()};
 $("#bkx").onclick=()=>$("#bkd").close();
 $("#exp").onclick=doBackup;
@@ -524,6 +537,34 @@ $("#list").addEventListener("pointermove",e=>{if(dr)dr.y=e.clientY});
 const endDr=cancel=>{if(!dr)return;const {row,t,iv}=dr;clearInterval(iv);dr=null;document.body.classList.remove("dragging-ar");if(!cancel&&t){moveCar(+row.dataset.ri,+t.dataset.ri,x=>x[0]+" moved to position "+(+t.dataset.ri+1))}else render()};
 $("#list").addEventListener("pointerup",()=>endDr(false));$("#list").addEventListener("pointercancel",()=>endDr(true));
 poLabel();
+/* ---------- optional multiple accounts ---------- */
+const curAcc=()=>ACC.find(a=>a.id==AC);
+function renderAcc(){const el=$("#acc");if(!el)return;el.hidden=ACC.length<2;if(ACC.length<2){el.innerHTML="";return}
+ el.innerHTML=ACC.map(a=>'<button class="chip'+(a.id==AC?" on":"")+'" data-acc="'+a.id+'" aria-pressed="'+(a.id==AC)+'">👤 '+esc(accName(a))+'</button>').join("")+'<button class="chip" data-accm="1" aria-label="Manage accounts" title="Manage accounts">👥</button>'}
+function switchAcc(id){if(id==AC||!ACC.some(a=>a.id==id))return;if(arC)setArC(false);save();AC=id;saveAcc();
+ try{const t=rd(vk(id));V=(t&&clean(JSON.parse(t)))||fresh()}catch(e){V=fresh()}
+ fix(V);H=[];chI=-1;try{fzI=0}catch(e){}flt="all";qs="";$("#q").value="";so="order";$("#so").value="order";
+ render();chkBackup();window.scrollTo({top:0});toast("Switched to "+accName(curAcc()))}
+$("#acc").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.accm)openAcc();else if(b.dataset.acc)switchAcc(b.dataset.acc)});
+const accd=$("#accd");
+function accList(){$("#accl").innerHTML=ACC.map((a,i)=>'<div class="accr"><input data-aid="'+a.id+'" value="'+esc(a.name)+'" maxlength="40" placeholder="Account '+(i+1)+' · your username" aria-label="Name of account '+(i+1)+'">'+(a.id==AC?'<span class="cur">● open</span>':'')+(ACC.length>1?'<button class="ib" data-adel="'+a.id+'" aria-label="Remove account '+esc(accName(a))+'">✕</button>':'')+'</div>').join("")}
+function openAcc(){accList();if(accd.showModal)accd.showModal()}
+$("#accb").onclick=openAcc;$("#accx").onclick=$("#accy").onclick=()=>accd.close();
+$("#accl").addEventListener("input",e=>{const a=ACC.find(x=>x.id==e.target.dataset.aid);if(!a)return;a.name=e.target.value;saveAcc();renderAcc()});
+$("#accl").addEventListener("click",async e=>{const b=e.target.closest("[data-adel]");if(!b)return;const a=ACC.find(x=>x.id==b.dataset.adel);if(!a||ACC.length<2)return;
+ if(!(await askBox("Remove "+accName(a)+"?",{msg:"Its cars, parts and spares are deleted from this device and this can't be undone. Save a backup first if unsure.",ok:"Remove",danger:true})))return;
+ const was=AC==a.id;try{localStorage.removeItem(vk(a.id))}catch(x){}
+ if(was){const nx=ACC.find(x=>x.id!=a.id);ACC=ACC.filter(x=>x.id!=a.id);AC=nx.id;saveAcc();try{const t=rd(vk(AC));V=(t&&clean(JSON.parse(t)))||fresh()}catch(x){V=fresh()}fix(V);H=[];chI=-1;try{fzI=0}catch(x){}if(arC)setArC(false)}
+ else{ACC=ACC.filter(x=>x.id!=a.id);saveAcc()}
+ accList();render();chkBackup();toast("Account removed")});
+$("#acca").onclick=async()=>{const n=((await askBox("Add an account",{input:"text",ok:"Add",msg:"Your username in the game (or any name you like)"}))||"").trim();if(!n)return;
+ const id="a"+Date.now().toString(36);try{localStorage[vk(id)]=JSON.stringify(fresh())}catch(e){}
+ ACC.push({id,name:n.slice(0,40)});saveAcc();accd.close();switchAcc(id)};
+function restoreAccs(j){const seen=new Set(),L=[];j.accounts.forEach(a=>{const id=String(a&&a.id||"");if(!/^[a-z0-9]{1,16}$/i.test(id)||seen.has(id))return;const rows=clean(a.v);if(!rows)return;seen.add(id);L.push({id,name:String(a.name??"").slice(0,40),rows:fix(rows)})});
+ if(!L.length)return;ACC.forEach(a=>{if(!seen.has(a.id)){try{localStorage.removeItem(vk(a.id))}catch(e){}}});
+ ACC=L.map(x=>({id:x.id,name:x.name}));AC=L.some(x=>x.id==j.cur)?j.cur:L[0].id;V=L.find(x=>x.id==AC).rows;
+ L.forEach(x=>{if(x.id!=AC){try{localStorage[vk(x.id)]=JSON.stringify(x.rows)}catch(e){}}});saveAcc();H=[]}
+renderAcc();
 /* ---------- install as an app (only when the page is hosted; opening the plain file works as before) ---------- */
 if(/^https?:$/.test(location.protocol)){
  const lk=(rel,href)=>{const l=document.createElement("link");l.rel=rel;l.href=href;document.head.append(l)};
